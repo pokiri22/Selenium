@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" packages="org.apache.logging.log4j.core">
+
+    <Appenders>
+
+        <!-- Console -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="[%d{HH:mm:ss}] %-5level [%c{1}] - %msg%n"/>
+        </Console>
+
+        <RollingFile
+                name="RollingFileLogger"
+                fileName="logs/app.log"
+                filePattern="logs/app2-%d{yyyy-MM-dd-HH-mm-ss}-%i.log">
+
+            <PatternLayout>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{1}] - %m%n</pattern>
+            </PatternLayout>
+
+            <Policies>
+                <!-- Roll over whenever file reaches 10 MB -->
+                <OnStartupTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="10M" />
+            </Policies>
+
+            <!-- Keep max 20 archived files (optional) -->
+            <DefaultRolloverStrategy max="20"/>
+        </RollingFile>
+        
+    </Appenders>
+
+    <Loggers>
+
+        <!-- Logger for framework -->
+        <Root level="debug">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RollingFileLogger"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>
