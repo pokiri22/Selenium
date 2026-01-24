@@ -28,7 +28,6 @@ public class XtentReport implements ITestListener {
     @Override
     public void onStart(ITestContext context) {
         path = System.getProperty("user.dir")+"/reports/first.html";
-        ExtentSparkReporter spark = new ExtentSparkReporter(path);
         spark = new ExtentSparkReporter(path);
         spark.config().setDocumentTitle("SatyaExtent Document Title");
         spark.config().setTheme(Theme.DARK);
